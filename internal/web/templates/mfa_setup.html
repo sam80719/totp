@@ -1,0 +1,13 @@
+{{define "content"}}
+<ol class="steps"><li class="done">帳號密碼 + 驗證碼</li><li class="on">綁定 TOTP</li></ol>
+<p>帳號 <b>{{.Username}}</b> 尚未啟用雙因子驗證。請用 Google Authenticator、Microsoft Authenticator 或 1Password 等 App 掃描下方 QR code：</p>
+<img class="qr" src="{{index .Data "QR"}}" alt="TOTP QR code" width="220" height="220">
+<details><summary>無法掃描？手動輸入金鑰</summary><code class="secret">{{index .Data "Secret"}}</code></details>
+<form method="post" action="/mfa/setup">
+  <input type="hidden" name="csrf_token" value="{{.CSRF}}">
+  <label>輸入 App 顯示的 6 位數驗證碼
+    <input name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="one-time-code" autofocus>
+  </label>
+  <button type="submit">完成綁定</button>
+</form>
+{{end}}

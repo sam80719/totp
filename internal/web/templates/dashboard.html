@@ -1,0 +1,8 @@
+{{define "content"}}
+<p>歡迎，<b>{{.Username}}</b>！你已通過 captcha、密碼與 TOTP 三道驗證。</p>
+<p class="small">剩餘可用救援碼：{{index .Data "Remaining"}} 組</p>
+<form method="post" action="/logout">
+  <input type="hidden" name="csrf_token" value="{{.CSRF}}">
+  <button type="submit" class="secondary">登出</button>
+</form>
+{{end}}

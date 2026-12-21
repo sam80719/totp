@@ -1,0 +1,6 @@
+{{define "content"}}
+<p class="flash">雙因子驗證已啟用！</p>
+<p>以下是你的<b>救援碼</b>，手機遺失時可用來登入。<b>只會顯示這一次</b>，請妥善保存；每組只能使用一次。</p>
+<ul class="codes">{{range index .Data "Codes"}}<li><code>{{.}}</code></li>{{end}}</ul>
+<a class="button" href="/dashboard">我已保存，前往會員中心</a>
+{{end}}

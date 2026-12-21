@@ -1,0 +1,29 @@
+# ===== 機密：絕對不能上傳 =====
+# 含 ENC_KEY（加密 TOTP secret 的金鑰）與資料庫密碼
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+
+# ===== 編譯產物 =====
+/server
+/bin/
+*.exe
+*.test
+*.out
+coverage.*
+
+# ===== 本機資料（資料庫備份、匯出檔可能含使用者資料）=====
+*.sql.gz
+*.dump
+/data/
+/tmp/
+
+# ===== 系統 / 編輯器 =====
+.DS_Store
+.idea/
+.vscode/
+*.swp

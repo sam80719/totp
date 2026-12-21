@@ -1,0 +1,16 @@
+{{define "content"}}
+<ol class="steps"><li class="on">帳號密碼 + 驗證碼</li><li>TOTP 驗證</li></ol>
+<form method="post" action="/login" autocomplete="on">
+  <input type="hidden" name="csrf_token" value="{{.CSRF}}">
+  <input type="hidden" name="captcha_id" value="{{.CaptchaID}}">
+  <label>帳號<input name="username" value="{{.Username}}" required autocomplete="username"></label>
+  <label>密碼<input type="password" name="password" required autocomplete="current-password"></label>
+  <label>圖形驗證碼
+    <img class="captcha" src="/captcha/{{.CaptchaID}}.png" alt="驗證碼圖片" width="240" height="80">
+    <input name="captcha" inputmode="numeric" pattern="[0-9]*" maxlength="6" required autocomplete="off" placeholder="輸入圖片中的 6 位數字">
+  </label>
+  <p class="small"><a href="/login">看不清楚？換一張</a></p>
+  <button type="submit">下一步</button>
+</form>
+<p class="small">還沒有帳號？<a href="/register">註冊</a></p>
+{{end}}

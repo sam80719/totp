@@ -1,0 +1,12 @@
+{{define "content"}}
+<ol class="steps"><li class="done">帳號密碼 + 驗證碼</li><li class="on">TOTP 驗證</li></ol>
+<p>請開啟 Authenticator App，輸入 <b>{{.Username}}</b> 目前的 6 位數驗證碼。</p>
+<form method="post" action="/mfa/verify">
+  <input type="hidden" name="csrf_token" value="{{.CSRF}}">
+  <label>驗證碼
+    <input name="code" maxlength="16" required autocomplete="one-time-code" autofocus placeholder="123456 或救援碼 XXXXX-XXXXX">
+  </label>
+  <button type="submit">驗證並登入</button>
+</form>
+<p class="small">手機不在身邊？可輸入綁定時取得的救援碼（每組只能用一次）。</p>
+{{end}}

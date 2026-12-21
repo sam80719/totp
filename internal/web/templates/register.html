@@ -1,0 +1,16 @@
+{{define "content"}}
+<form method="post" action="/register">
+  <input type="hidden" name="csrf_token" value="{{.CSRF}}">
+  <input type="hidden" name="captcha_id" value="{{.CaptchaID}}">
+  <label>帳號<input name="username" value="{{.Username}}" required minlength="3" maxlength="32" autocomplete="username"></label>
+  <label>密碼（至少 8 字元）<input type="password" name="password" required minlength="8" maxlength="72" autocomplete="new-password"></label>
+  <label>確認密碼<input type="password" name="password_confirm" required minlength="8" maxlength="72" autocomplete="new-password"></label>
+  <label>圖形驗證碼
+    <img class="captcha" src="/captcha/{{.CaptchaID}}.png" alt="驗證碼圖片" width="240" height="80">
+    <input name="captcha" inputmode="numeric" pattern="[0-9]*" maxlength="6" required autocomplete="off" placeholder="輸入圖片中的 6 位數字">
+  </label>
+  <p class="small"><a href="/register">看不清楚？換一張</a></p>
+  <button type="submit">註冊</button>
+</form>
+<p class="small">已有帳號？<a href="/login">登入</a></p>
+{{end}}

@@ -1,0 +1,38 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: totp-mysql
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-rootpass}
+      MYSQL_DATABASE: memberdb
+      MYSQL_USER: app
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-apppass}
+      TZ: UTC
+    ports:
+      - "3307:3306"   # 本機用 3307 連線，避免和既有的 MySQL 衝突
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  app:
+    build: .
+    container_name: totp-app
+    environment:
+      DB_DSN: "app:${MYSQL_PASSWORD:-apppass}@tcp(mysql:3306)/memberdb?parseTime=true&loc=UTC&charset=utf8mb4"
+      ENC_KEY: ${ENC_KEY:?請在 .env 設定 ENC_KEY（openssl rand -base64 32）}
+      TOTP_ISSUER: ${TOTP_ISSUER:-MemberDemo}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+    ports:
+      - "8080:8080"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  mysql-data:
